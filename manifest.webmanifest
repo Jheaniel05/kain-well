@@ -1,0 +1,11 @@
+{
+  "name": "Kain Well — Global Diet Monitor",
+  "short_name": "Kain Well",
+  "description": "Track meals, nutrition, and water intake wherever you are.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#2f6e59",
+  "orientation": "portrait-primary",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

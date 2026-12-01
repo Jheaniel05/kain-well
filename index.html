@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2f6e59" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <title>Kain Well — Global Diet Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-art"><div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div><div class="auth-food">🥗</div><div class="auth-food food-two">🍎</div><div class="auth-food food-three">🥑</div></div>
+    <div class="auth-panel"><div class="auth-brand"><div class="brand-mark">✦</div><div><div class="brand-name">Kain Well</div><div class="brand-sub">GLOBAL DIET MONITOR</div></div></div><p class="eyebrow">WELCOME BACK</p><h1>Eat well,<br><span class="accent">feel well.</span></h1><p class="muted">Sign in to keep your meals, water, and goals together.</p><form id="loginForm" class="login-form"><label>Email address<input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" required /></label><label>Password<input id="loginPassword" type="password" placeholder="At least 4 characters" minlength="4" autocomplete="current-password" required /></label><button class="primary-btn" type="submit">Sign in</button><button class="demo-btn" type="button" id="demoLoginBtn">Continue with demo account</button><p class="auth-fine">Your data stays on this device in this offline version.</p></form></div>
+  </section>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="brand-name">Kain Well</div><div class="brand-sub">GLOBAL DIET MONITOR</div></div></div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-view="foods"><span>◌</span> Food library</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-note"><div class="note-icon">☀</div><strong>Small steps count.</strong><p>Balance is better than perfection. Enjoy food from every culture mindfully.</p></div>
+      <div class="sidebar-footer">Made for everyday eating<br>v1.1 · works offline</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand">✦ Kain Well</div><div class="date-pill" id="todayLabel"></div><button class="install-btn" id="installBtn" hidden>Install app</button><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button><button class="quick-logout" id="quickLogoutBtn">Log out</button></header>
+
+      <section id="dashboardView" class="view active-view">
+        <div class="hero"><div><p class="eyebrow">MONDAY, NOVEMBER 16</p><h1>Good morning, Jen<span class="accent">.</span></h1><p class="muted">Let’s make today’s choices feel a little easier.</p></div><button class="primary-btn" id="openLogBtn">＋ Log food</button></div>
+        <div class="progress-grid">
+          <article class="calorie-card card"><div class="card-heading"><span>Calories today</span><span class="goal-chip">Goal <span id="calorieGoalText">1,800</span></span></div><div class="calorie-main"><div class="donut" id="calorieDonut"><div><strong id="caloriesValue">0</strong><small>of 1,800 kcal</small></div></div><div class="macro-stack"><div><div class="macro-label"><span>Protein</span><b id="proteinValue">0g</b></div><div class="bar"><i class="protein-bar" id="proteinBar"></i></div></div><div><div class="macro-label"><span>Carbohydrates</span><b id="carbsValue">0g</b></div><div class="bar"><i class="carbs-bar" id="carbsBar"></i></div></div><div><div class="macro-label"><span>Fat</span><b id="fatValue">0g</b></div><div class="bar"><i class="fat-bar" id="fatBar"></i></div></div></div></div></article>
+          <article class="water-card card"><div class="card-heading"><span>Water intake</span><span class="water-emoji">💧</span></div><div class="water-number"><strong id="waterValue">4</strong><span>/ <b id="waterGoalText">8</b> glasses</span></div><div class="water-cups" id="waterCups" aria-label="Choose glasses of water"></div><div class="water-entry"><input id="waterAmount" type="number" min="0" max="30" step="1" value="4" aria-label="Glasses drank" /><button class="outline-btn" id="saveWaterBtn">Set amount</button></div><button class="text-btn" id="addWaterBtn">+ Add a glass</button></article>
+        </div>
+        <div class="section-row"><div><h2>Today’s meals</h2><p class="muted" id="mealSummary">No meals logged yet</p></div><button class="outline-btn" id="openLogBtn2">＋ Add meal</button></div>
+        <div id="mealList" class="meal-list"></div>
+        <div id="emptyState" class="empty-state"><div class="empty-icon">🥗</div><h3>Your plate is waiting</h3><p>Start by logging something you ate. Choose from global favorites or add your own.</p><button class="primary-btn" id="emptyLogBtn">Log your first food</button></div>
+        <section class="tip-card"><div class="tip-badge">SMART PLATE TIP</div><h3>Make your meal more balanced</h3><p>Try the <b>½–¼–¼ plate</b>: half vegetables and fruit, a quarter protein, and a quarter grains, potatoes, or other carbs.</p><span class="tip-source">A simple guide, not a strict rule ✦</span></section>
+      </section>
+
+      <section id="foodsView" class="view"><div class="page-heading"><div><p class="eyebrow">WORLD FOOD GUIDE</p><h1>Food library<span class="accent">.</span></h1><p class="muted">Everyday foods from different cuisines, with an easy nutrition snapshot.</p></div><button class="primary-btn" id="openLogBtn3">＋ Log food</button></div><div class="filters"><input id="foodSearch" type="search" placeholder="Search adobo, ramen, mango…" /><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="protein">Protein</button><button class="filter" data-filter="vegetables">Vegetables</button><button class="filter" data-filter="carbs">Carbs</button><button class="filter" data-filter="fruit">Fruit</button></div><div id="foodGrid" class="food-grid"></div></section>
+
+      <section id="settingsView" class="view"><div class="page-heading"><div><p class="eyebrow">YOUR PREFERENCES</p><h1>Settings<span class="accent">.</span></h1><p class="muted">Make Kain Well fit your routine.</p></div></div><div class="settings-card card"><label>Daily calorie goal<input id="goalInput" type="number" min="800" max="5000" step="50" value="1800" /></label><label>Daily water goal <span class="label-hint">glasses</span><input id="waterGoalInput" type="number" min="1" max="30" step="1" value="8" /></label><label>Display name<input id="nameInput" type="text" value="Jen" /></label><div class="settings-actions"><button class="primary-btn" id="saveSettingsBtn">Save preferences</button><button class="danger-btn" id="clearDataBtn">Clear today’s log</button></div><button class="logout-btn" id="logoutBtn">Log out</button><p class="fine-print">Nutrition values are estimates for common serving sizes. Use a registered dietitian’s advice for medical or therapeutic diets.</p></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="logModal"><div class="modal"><button class="close-btn" id="closeModal">×</button><p class="eyebrow">ADD TO TODAY</p><h2>What did you eat?</h2><label class="modal-label">Search the library<input id="modalSearch" type="search" placeholder="Try chicken adobo…" /></label><div id="modalFoods" class="modal-foods"></div><div class="custom-row"><input id="customFood" type="text" placeholder="Add another food" /><input id="customCalories" type="number" placeholder="kcal" min="1" /><button class="outline-btn" id="addCustomBtn">Add</button></div></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
